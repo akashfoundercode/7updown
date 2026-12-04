@@ -2,6 +2,7 @@ import React from 'react'
 import { ZONES } from '@/constants/game'
 import { LockIcon } from '@/components/Icons'
 import { useGameContext } from '@/context/GameContext'
+import { zoneOf } from '@/utils/game'
 import { useBoxAdjust, boxWrapStyle, innerScaleStyle } from '@/utils/layoutAdjust'
 import img7Down from '@/assets/images/7Down.svg'
 import imgLucky7 from '@/assets/images/Lucky7.svg'
@@ -11,11 +12,14 @@ const h = React.createElement
 const ZONE_IMAGES = { down: img7Down, lucky: imgLucky7, up: img7Up }
 
 export default function BetZones() {
-  const { pending, locked, canBet, addBet } = useGameContext()
+  const { pending, locked, canBet, addBet, result } = useGameContext()
   const adj = useBoxAdjust('zones')
+  const winZone = result ? zoneOf(result.sum) : null
   return h('div', { className: 'grid w-full max-w-[760px] grid-cols-3 items-end gap-3 md:gap-5', style: boxWrapStyle(adj) }, ZONES.map((z) => {
     const amt = pending[z.id] + locked[z.id]
-    return h('button', { key: z.id, onClick: () => addBet(z.id), className: 'relative flex items-center justify-center rounded-2xl transition active:scale-95 ' + (canBet ? 'hover:-translate-y-1 cursor-pointer' : 'cursor-default') },
+    const isWin = winZone === z.id
+    const stateCls = result ? (isWin ? 'scale-105 brightness-110 ring-4 ring-yellow-300/90 shadow-[0_0_40px_rgba(250,204,21,0.85)]' : 'scale-95 opacity-60') : (canBet ? 'hover:-translate-y-1 cursor-pointer' : 'cursor-default')
+    return h('button', { key: z.id, onClick: () => addBet(z.id), className: 'relative flex items-center justify-center rounded-2xl transition duration-300 active:scale-95 ' + stateCls },
       h('img', { src: ZONE_IMAGES[z.id], alt: z.name, className: 'pointer-events-none h-auto w-full select-none rounded-2xl object-contain' }),
       h('div', { className: 'pointer-events-none absolute inset-0 z-10 flex flex-col items-center justify-center pt-4 text-center md:pt-7', style: innerScaleStyle(adj) },
         h('div', { className: 'text-base font-black italic uppercase tracking-wider text-white drop-shadow-[0_3px_8px_rgba(0,0,0,0.9)] sm:text-2xl md:text-3xl' }, z.name),

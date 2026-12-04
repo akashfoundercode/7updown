@@ -4,12 +4,12 @@ import { useGameContext } from '@/context/GameContext'
 import { sumColor } from '@/utils/game'
 import { useBoxAdjust, boxWrapStyle, innerScaleStyle } from '@/utils/layoutAdjust'
 import latestBg from '@/assets/images/latest resultbg.svg'
-import d1 from '@/assets/dice/one.svg'
-import d2 from '@/assets/dice/two.svg'
-import d3 from '@/assets/dice/three_red.svg'
-import d4 from '@/assets/dice/four.svg'
-import d5 from '@/assets/dice/five.svg'
-import d6 from '@/assets/dice/six_red.svg'
+import d1 from '@/assets/dice/1.png'
+import d2 from '@/assets/dice/2.png'
+import d3 from '@/assets/dice/3.png'
+import d4 from '@/assets/dice/4.png'
+import d5 from '@/assets/dice/5.png'
+import d6 from '@/assets/dice/6.png'
 const h = React.createElement
 const DICE_IMGS = { 1: d1, 2: d2, 3: d3, 4: d4, 5: d5, 6: d6 }
 
