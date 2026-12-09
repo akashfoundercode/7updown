@@ -1,13 +1,13 @@
 import { useState, useEffect } from 'react'
 
 export const LOCKED_LAYOUT = {
-  navbar: { x: -49, y: 25, scale: 134, pad: 20, inner: 100 },
-  recent: { x: -159, y: -81, scale: 163, pad: 42, inner: 99 },
-  trend: { x: 175, y: -134, scale: 150, pad: 37, inner: 91 },
-  timer: { x: 185, y: 23, scale: 141, pad: 47, inner: 112 },
-  dice: { x: 22, y: -10, scale: 105, pad: 0, inner: 100 },
-  zones: { x: 7, y: -77, scale: 140, pad: 12, inner: 91 },
-  footer: { x: 0, y: -33, scale: 144, pad: 60, inner: 96 },
+  navbar: { x: -21, y: 22, scale: 134, pad: 20, inner: 100 },
+  recent: { x: -200, y: 10, scale: 167, pad: 46, inner: 98 },
+  trend: { x: 196, y: -55, scale: 140, pad: 32, inner: 93 },
+  timer: { x: 199, y: 41, scale: 129, pad: 53, inner: 99 },
+  dice: { x: -1, y: 0, scale: 105, pad: 0, inner: 100 },
+  zones: { x: 12, y: -19, scale: 110, pad: 3, inner: 93 },
+  footer: { x: 0, y: 0, scale: 143, pad: 21, inner: 96 },
 }
 
 export const COMPACT_LAYOUT = {
