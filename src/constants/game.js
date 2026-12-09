@@ -1,4 +1,4 @@
-export const ROUND_TIME = 15
+export const ROUND_TIME = 25
 export const START_BALANCE = 2500
 export const EMPTY = { down: 0, lucky: 0, up: 0 }
 export const PIPS = { 1: [4], 2: [0, 8], 3: [0, 4, 8], 4: [0, 2, 6, 8], 5: [0, 2, 4, 6, 8], 6: [0, 2, 3, 5, 6, 8] }

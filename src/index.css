@@ -1,5 +1,6 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+html, body, #root { height: 100%; overflow: hidden; overscroll-behavior: none; touch-action: manipulation; }
 body { margin: 0; font-family: 'Segoe UI', system-ui, sans-serif; background: #040b24; color: #fff; }
 .panel { @apply rounded-2xl border border-sky-400/25 bg-[#061138]/75 shadow-[0_8px_32px_rgba(2,8,28,0.6)] backdrop-blur-md; }
