@@ -7,7 +7,7 @@ import Modal from '@/components/Modal'
 import PageOverlay from '@/components/PageOverlay'
 import { getLayoutKey, getLayoutDefaults, loadAllLayout } from '@/utils/layoutAdjust'
 const h = React.createElement
-const RING_DEF = { x: -16, y: 69, size: 164, tilt: 16 }
+const RING_DEF = { x: 25, y: 54, size: 188, tilt: 16 }
 const SECTIONS = [
   ['navbar', 'Navbar'],
   ['ring', 'Ring'],

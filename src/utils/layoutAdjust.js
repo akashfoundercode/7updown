@@ -58,12 +58,20 @@ export function useBoxAdjust(id) {
   return all[id]
 }
 
-export const boxWrapStyle = (c) => ({
-  transform: `translate(${c.x}px, ${c.y}px) scale(${c.scale / 100})`,
-  ...(c.pad ? { padding: c.pad + 'px' } : {}),
-})
+export const boxWrapStyle = (c) => {
+  const w = typeof window !== 'undefined' ? window.innerWidth : 1280
+  const factor = Math.max(0.5, Math.min(1, w / 1280))
+  return {
+    transform: `translate(${Math.round(c.x * factor)}px, ${Math.round(c.y * factor)}px) scale(${c.scale / 100})`,
+    ...(c.pad ? { padding: Math.round(c.pad * factor) + 'px' } : {}),
+  }
+}
 
-export const innerScaleStyle = (c) => ({
-  transform: `scale(${c.inner / 100})`,
-  transformOrigin: 'center center',
-})
+export const innerScaleStyle = (c) => {
+  const w = typeof window !== 'undefined' ? window.innerWidth : 1280
+  const factor = Math.max(0.5, Math.min(1, w / 1280))
+  return {
+    transform: `scale(${(c.inner / 100) * factor})`,
+    transformOrigin: 'center center',
+  }
+}

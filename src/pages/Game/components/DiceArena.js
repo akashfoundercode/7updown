@@ -7,7 +7,7 @@ import { fmt } from '@/utils/format'
 import { sumColor } from '@/utils/game'
 import { useBoxAdjust, boxWrapStyle, innerScaleStyle } from '@/utils/layoutAdjust'
 const h = React.createElement
-const DEF_LG = { x: -16, y: 69, size: 164, tilt: 16 }
+const DEF_LG = { x: 25, y: 54, size: 188, tilt: 16 }
 const DEF_MD = { x: -34, y: -7, size: 111, tilt: 15 }
 const DEF_SM = { x: -34, y: -7, size: 111, tilt: 15 }
 
