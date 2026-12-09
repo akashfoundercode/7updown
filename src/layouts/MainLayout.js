@@ -11,7 +11,7 @@ const Game = lazy(() => import('@/pages/Game'))
 function Shell() {
   const { toast } = useGameContext()
   return h('div', { className: 'fixed inset-0 flex flex-col overflow-hidden overscroll-none bg-[#02081c] p-1.5 sm:p-2 lg:p-3' },
-    h('img', { src: backgroundImg, alt: '', 'aria-hidden': true, className: 'pointer-events-none fixed inset-5 z-0 h-[calc(100%-40px)] w-[calc(100%-40px)] object-fill select-none lg:inset-0 lg:h-full lg:w-full lg:object-cover' }),
+    h('img', { src: backgroundImg, alt: '', 'aria-hidden': true, className: 'pointer-events-none fixed inset-0 z-0 h-full w-full object-fill select-none lg:object-cover' }),
     h('div', { className: 'relative z-10 mx-auto flex min-h-0 w-full max-w-[1500px] flex-1 flex-col gap-1 sm:gap-1.5 lg:gap-2.5' },
       h(TopBar),
       h(Suspense, { fallback: h(Loader) }, h(Game)),
