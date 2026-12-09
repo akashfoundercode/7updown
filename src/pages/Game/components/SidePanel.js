@@ -53,7 +53,7 @@ export default function SidePanel() {
   return h('div', { className: 'order-3 flex h-full min-h-0 flex-col gap-1.5 lg:h-auto lg:gap-3' },
     h('div', { className: 'relative flex flex-col overflow-hidden rounded-2xl aspect-[1968/2154]', style: boxWrapStyle(tAdj) },
       h('img', { src: trendBg, alt: '', 'aria-hidden': true, className: 'pointer-events-none absolute inset-0 z-0 h-full w-full select-none object-fill' }),
-      h('div', { className: 'relative z-10 flex min-h-0 flex-1 flex-col justify-between gap-1 lg:gap-2', style: innerScaleStyle(tAdj) },
+      h('div', { className: 'relative z-10 -mt-2 flex min-h-0 flex-1 flex-col justify-start gap-1 lg:mt-0 lg:justify-between lg:gap-2', style: innerScaleStyle(tAdj) },
         h('div', { className: 'flex items-center justify-between border-b border-sky-400/20 pb-0.5 lg:pb-2' },
           h('div', { className: 'flex items-center gap-1 text-[9px] font-extrabold uppercase tracking-wider text-white md:text-xs lg:gap-2 lg:text-sm' }, h(ChartIcon, { className: 'h-3 w-3 text-amber-400 lg:h-4 lg:w-4' }), 'Game Trend'),
           activePlayers > 0 && h('span', { className: 'rounded-full border border-emerald-400/35 bg-emerald-500/15 px-1.5 py-0.5 text-[8px] font-bold text-emerald-300 lg:px-2 lg:text-[10px]' }, `${activePlayers} Live`)),
