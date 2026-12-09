@@ -7,7 +7,6 @@ import backgroundImg from '@/assets/images/background.svg'
 import TopBar from './TopBar'
 const h = React.createElement
 const Game = lazy(() => import('@/pages/Game'))
-
 const REF_W = 844
 const REF_H = 390
 

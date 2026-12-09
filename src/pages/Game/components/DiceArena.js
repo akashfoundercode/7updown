@@ -7,9 +7,9 @@ import { fmt } from '@/utils/format'
 import { sumColor } from '@/utils/game'
 import { useBoxAdjust, boxWrapStyle, innerScaleStyle } from '@/utils/layoutAdjust'
 const h = React.createElement
-const DEF_LG = { x: -1, y: 54, size: 105, tilt: 16 }
-const DEF_MD = { x: 2, y: -20, size: 107, tilt: 16 }
-const DEF_SM = { x: 2, y: -20, size: 107, tilt: 16 }
+const DEF_LG = { x: -16, y: 69, size: 164, tilt: 16 }
+const DEF_MD = { x: -34, y: -7, size: 111, tilt: 15 }
+const DEF_SM = { x: -34, y: -7, size: 111, tilt: 15 }
 
 function getRingKey() {
   const w = typeof window !== 'undefined' ? window.innerWidth : 1280

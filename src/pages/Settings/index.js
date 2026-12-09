@@ -7,9 +7,11 @@ import Modal from '@/components/Modal'
 import PageOverlay from '@/components/PageOverlay'
 import { getLayoutKey, getLayoutDefaults, loadAllLayout } from '@/utils/layoutAdjust'
 const h = React.createElement
-const RING_DEF = { x: -1, y: 54, size: 105, tilt: 16 }
+const RING_DEF = { x: -16, y: 69, size: 164, tilt: 16 }
 const SECTIONS = [
+  ['navbar', 'Navbar'],
   ['ring', 'Ring'],
+  ['dice', 'Dice'],
   ['recent', 'Recent'],
   ['trend', 'Trend'],
   ['timer', 'Timer'],
@@ -19,8 +21,8 @@ const SECTIONS = [
 
 function getRingMeta() {
   const w = typeof window !== 'undefined' ? window.innerWidth : 1280
-  if (w < 768) return { key: 'ringAdjust_sm', def: { x: 2, y: -20, size: 107, tilt: 16 } }
-  if (w < 1024) return { key: 'ringAdjust_md', def: { x: 2, y: -20, size: 107, tilt: 16 } }
+  if (w < 768) return { key: 'ringAdjust_sm', def: { x: -34, y: -7, size: 111, tilt: 15 } }
+  if (w < 1024) return { key: 'ringAdjust_md', def: { x: -34, y: -7, size: 111, tilt: 15 } }
   return { key: 'ringAdjust_lg', def: RING_DEF }
 }
 
@@ -103,16 +105,16 @@ export default function Settings() {
           }, lbl))),
         sec === 'ring'
           ? h('div', { className: 'space-y-2' },
-              slider('Left / Right', ring.x, -150, 150, 'px', (v) => updateRing('x', v)),
-              slider('Up / Down', ring.y, -100, 150, 'px', (v) => updateRing('y', v)),
-              slider('Size', ring.size, 50, 150, '%', (v) => updateRing('size', v)),
+              slider('Left / Right', ring.x, -250, 250, 'px', (v) => updateRing('x', v)),
+              slider('Up / Down', ring.y, -200, 200, 'px', (v) => updateRing('y', v)),
+              slider('Size', ring.size, 40, 220, '%', (v) => updateRing('size', v)),
               slider('Tilt', ring.tilt, 15, 100, '%', (v) => updateRing('tilt', v)))
           : h('div', { className: 'space-y-2' },
-              slider('Left / Right (x)', layout[sec].x, -120, 120, 'px', (v) => updateBox('x', v)),
-              slider('Up / Down (y)', layout[sec].y, -120, 120, 'px', (v) => updateBox('y', v)),
-              slider('Box Scale', layout[sec].scale, 60, 140, '%', (v) => updateBox('scale', v)),
-              slider('Border Pad', layout[sec].pad, 0, 60, 'px', (v) => updateBox('pad', v)),
-              slider('Content Scale', layout[sec].inner, 60, 130, '%', (v) => updateBox('inner', v)))),
+              slider('Left / Right (x)', layout[sec].x, -250, 250, 'px', (v) => updateBox('x', v)),
+              slider('Up / Down (y)', layout[sec].y, -250, 250, 'px', (v) => updateBox('y', v)),
+              slider('Box Scale', layout[sec].scale, 40, 200, '%', (v) => updateBox('scale', v)),
+              slider('Border Pad', layout[sec].pad, 0, 100, 'px', (v) => updateBox('pad', v)),
+              slider('Content Scale', layout[sec].inner, 40, 160, '%', (v) => updateBox('inner', v)))),
       h('div', { className: 'flex flex-wrap gap-3' },
         h(Button, { title: 'Reset game data', variant: 'danger', onClick: () => setOpen(true) }),
         user && h(Button, { title: 'Logout', variant: 'ghost', onClick: () => { logout(); nav('/') } }))),
